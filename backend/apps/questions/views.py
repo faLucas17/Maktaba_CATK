@@ -103,7 +103,7 @@ class QuestionViewSet(viewsets.ModelViewSet):
         notify = getattr(settings, 'QUESTIONS_NOTIFY_EMAIL', '')
         if notify:
             safe_send_mail(
-                f'Nouvelle question sur Maktaba CATK : {question.title_fr[:80]}',
+                f'Nouvelle question sur Bayt Al-Ilm CATK : {question.title_fr[:80]}',
                 f"De : {question.submitter_name or 'Anonyme'} <{question.submitter_email}>\n\n"
                 f'{data["question"]}\n\nRépondez depuis l\'administration Django.',
                 [notify],

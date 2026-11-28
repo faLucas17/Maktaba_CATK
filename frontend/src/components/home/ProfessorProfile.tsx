@@ -17,7 +17,7 @@ export const ProfessorProfile = () => {
           <div className="text-center lg:text-start">
             {/* Logo de l'entreprise à la place de l'emoji 🎓 (en attendant une photo officielle) */}
             <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-full mx-auto lg:mx-0 bg-white p-4 shadow-xl ring-4 ring-primary/20">
-              <img src={LogoMark} alt="Maktaba CATK" className="w-full h-full object-contain" loading="lazy" />
+              <img src={LogoMark} alt="Bayt Al-Ilm CATK" className="w-full h-full object-contain" loading="lazy" />
             </div>
             <h3 className="mt-5 text-xl font-bold text-[var(--text-primary)]">{t('home.professor_name')}</h3>
             <p className="mt-1 inline-flex items-center gap-1.5 text-primary font-medium">

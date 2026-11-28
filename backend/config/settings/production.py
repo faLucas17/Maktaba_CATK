@@ -71,7 +71,7 @@ if AWS_STORAGE_BUCKET_NAME:
     # Supabase Storage exige l'adressage « path » (https://endpoint/bucket/fichier) : AWS_S3_ADDRESSING_STYLE=path
     AWS_S3_ADDRESSING_STYLE = os.environ.get('AWS_S3_ADDRESSING_STYLE') or None
     # Adresse publique des fichiers, SANS https:// ni / final. Exemple Supabase :
-    #   <ref>.supabase.co/storage/v1/object/public/maktaba-media
+    #   <ref>.supabase.co/storage/v1/object/public/bayt-al-ilm-media
     AWS_S3_CUSTOM_DOMAIN = (os.environ.get('AWS_S3_CUSTOM_DOMAIN') or '').replace('https://', '').strip('/') or None
     AWS_S3_FILE_OVERWRITE = False
     AWS_DEFAULT_ACL = None

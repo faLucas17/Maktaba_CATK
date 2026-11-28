@@ -87,7 +87,7 @@ export const HeroSection = () => {
               style={{ background: 'rgba(255,255,255,0.12)', backdropFilter: 'blur(20px)', border: '1px solid rgba(255,255,255,0.2)' }}
             >
               <div className="w-32 h-32 rounded-full mx-auto mb-4 bg-white p-3 shadow-lg">
-                <img src={LogoMark} alt="Maktaba CATK" className="w-full h-full object-contain" />
+                <img src={LogoMark} alt="Bayt Al-Ilm CATK" className="w-full h-full object-contain" />
               </div>
               <h3 className="text-white text-xl font-bold mb-1">{t('home.professor_short')}</h3>
               <p className="text-white/60 text-sm mb-6">{t('home.professor_role')}</p>

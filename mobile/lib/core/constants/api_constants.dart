@@ -1,8 +1,8 @@
 class ApiConstants {
   ApiConstants._();
 
-  static const String baseUrl = 'https://api.maktaba-catk.com/api/v1';
-  static const String mediaBaseUrl = 'https://media.maktaba-catk.com';
+  static const String baseUrl = 'https://maktaba-catk.onrender.com/api/v1';
+  static const String mediaBaseUrl = 'https://maktaba-catk.onrender.com';
 
   // Timeouts
   static const int connectTimeout = 30000;

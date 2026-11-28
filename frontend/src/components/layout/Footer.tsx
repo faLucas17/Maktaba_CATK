@@ -19,7 +19,7 @@ export const Footer = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
           <div className="sm:col-span-2">
-            <img src={Logo} alt="Maktaba CATK" width={160} height={160} loading="lazy" className="h-24 w-auto object-contain mb-3 dark:brightness-110" />
+            <img src={Logo} alt="Bayt Al-Ilm CATK" width={160} height={160} loading="lazy" className="h-32 w-auto object-contain mb-3 rounded-2xl dark:bg-[#FFFBF0] dark:p-2 dark:shadow-md" />
             <p className="text-[var(--text-secondary)] text-sm leading-relaxed max-w-sm">{t('footer.description')}</p>
             <a
               href="mailto:contact@catk.org"
@@ -71,7 +71,7 @@ export const Footer = () => {
 
         <div className="mt-10 pt-6 border-t border-[var(--border-light)] flex flex-col sm:flex-row justify-between items-center gap-2 text-center">
           <p className="text-sm text-[var(--text-secondary)]">
-            © {new Date().getFullYear()} Maktaba CATK. {t('footer.rights')}
+            © {new Date().getFullYear()} Bayt Al-Ilm CATK. {t('footer.rights')}
           </p>
           <span className="text-xs text-[var(--text-secondary)]">{t('footer.tagline')}</span>
         </div>

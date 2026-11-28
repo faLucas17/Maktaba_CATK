@@ -25,7 +25,7 @@ const VerifyEmailPage = () => {
         {state === 'loading' && <Spinner size="lg" className="mx-auto" />}
         {state === 'ok' && <CheckCircle2 size={48} className="text-primary mx-auto" />}
         {state === 'error' && <XCircle size={48} className="text-red-500 mx-auto" />}
-        <Link to="/" className="btn-primary inline-block mt-6">Maktaba CATK</Link>
+        <Link to="/" className="btn-primary inline-block mt-6">Bayt Al-Ilm CATK</Link>
       </div>
     </AuthCard>
   );

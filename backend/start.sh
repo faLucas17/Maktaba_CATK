@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -o errexit
 
-echo "Démarrage du backend Maktaba CATK..."
+echo "Démarrage du backend Bayt Al-Ilm CATK..."
 
 echo "Application des migrations..."
 python manage.py migrate --noinput

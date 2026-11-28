@@ -7,8 +7,8 @@ import 'features/settings/presentation/settings_screen.dart';
 import 'l10n/app_localizations.dart';
 import 'core/utils/language_helper.dart';
 
-class MaktabaCatkApp extends ConsumerWidget {
-  const MaktabaCatkApp({super.key});
+class BaytAlIlmCatkApp extends ConsumerWidget {
+  const BaytAlIlmCatkApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -18,7 +18,7 @@ class MaktabaCatkApp extends ConsumerWidget {
     final locale = LanguageHelper.localeFromCode(localeCode);
 
     return MaterialApp.router(
-      title: 'Maktaba CATK',
+      title: 'Bayt Al-Ilm CATK',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       darkTheme: DarkTheme.darkTheme,

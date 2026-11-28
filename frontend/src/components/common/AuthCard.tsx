@@ -5,8 +5,8 @@ export const AuthCard = ({ title, subtitle, children }: { title: string; subtitl
   <div className="min-h-[75vh] flex items-center justify-center px-4 py-8">
     <div className="w-full max-w-md">
       <div className="text-center mb-6">
-        <Link to="/" aria-label="Maktaba CATK">
-          <img src={Logo} alt="Maktaba CATK" width={150} height={150} className="h-28 w-auto mx-auto mb-2" />
+        <Link to="/" aria-label="Bayt Al-Ilm CATK">
+          <img src={Logo} alt="Bayt Al-Ilm CATK" width={150} height={150} className="h-32 w-auto mx-auto mb-2 rounded-2xl dark:bg-[#FFFBF0] dark:p-2 dark:shadow-md" />
         </Link>
         <h1 className="text-2xl font-bold text-[var(--text-primary)]">{title}</h1>
         {subtitle && <p className="text-[var(--text-secondary)] mt-1 text-sm">{subtitle}</p>}

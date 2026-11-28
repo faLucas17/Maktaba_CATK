@@ -1,4 +1,4 @@
-package com.example.maktaba_catk
+package sn.catk.baytalilm
 
 import io.flutter.embedding.android.FlutterActivity
 

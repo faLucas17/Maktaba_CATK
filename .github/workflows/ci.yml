@@ -1,4 +1,4 @@
-name: Maktaba CATK CI/CD
+name: Bayt Al-Ilm CATK CI/CD
 
 on:
   push:
@@ -18,7 +18,7 @@ jobs:
       postgres:
         image: postgres:16-alpine
         env:
-          POSTGRES_DB: maktaba_test
+          POSTGRES_DB: baytalilm_test
           POSTGRES_USER: test_user
           POSTGRES_PASSWORD: test_password
         options: >-
@@ -51,7 +51,7 @@ jobs:
       - name: Run tests
         env:
           DJANGO_SETTINGS_MODULE: config.settings.testing
-          DATABASE_URL: postgres://test_user:test_password@localhost:5432/maktaba_test
+          DATABASE_URL: postgres://test_user:test_password@localhost:5432/baytalilm_test
           REDIS_URL: redis://localhost:6379/0
           SECRET_KEY: test-secret-key-for-ci
         run: |
@@ -127,7 +127,7 @@ jobs:
           username: ${{ secrets.PROD_USER }}
           key: ${{ secrets.PROD_SSH_KEY }}
           script: |
-            cd /opt/maktaba-catk
+            cd /opt/bayt-al-ilm-catk
             git pull origin main
             docker compose -f docker-compose.prod.yml pull
             docker compose -f docker-compose.prod.yml up -d --build

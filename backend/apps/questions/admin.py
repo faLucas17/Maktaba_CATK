@@ -61,10 +61,10 @@ class QuestionAdmin(admin.ModelAdmin):
             return
         url = f'{settings.FRONTEND_URL}/questions/{question.id}'
         safe_send_mail(
-            'Votre question a reçu une réponse - Maktaba CATK',
+            'Votre question a reçu une réponse - Bayt Al-Ilm CATK',
             f'Assalamou aleykoum {question.submitter_name or ""},\n\n'
             f'Le Professeur a répondu à votre question « {question.title_fr} ».\n'
-            f'Écoutez / lisez la réponse ici : {url}\n\nMaktaba CATK',
+            f'Écoutez / lisez la réponse ici : {url}\n\nBayt Al-Ilm CATK',
             [question.submitter_email],
         )
         messages.info(request, f'Le demandeur ({question.submitter_email}) a été prévenu par email.')

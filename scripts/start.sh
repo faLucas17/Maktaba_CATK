@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-echo "🕌 Maktaba CATK - Starting initialization..."
+echo "🕌 Bayt Al-Ilm CATK - Starting initialization..."
 
 # Wait for database
 echo "⏳ Waiting for database..."
@@ -36,4 +36,4 @@ python manage.py loaddata fixtures/categories.json || echo "No fixtures found"
 echo "🎨 Collecting static files..."
 python manage.py collectstatic --noinput
 
-echo "🚀 Maktaba CATK is ready!"
+echo "🚀 Bayt Al-Ilm CATK is ready!"
