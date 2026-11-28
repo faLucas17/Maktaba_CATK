@@ -51,6 +51,7 @@ router.register('user-badges', UserBadgeViewSet, basename='user-badge')
 
 urlpatterns = router.urls + [
     path('health/', health, name='health'),
+    path('backoffice/', include('apps.backoffice.urls')),
     path('auth/login/', LoginView.as_view(), name='token_obtain_pair'),
     path('auth/refresh/', RefreshView.as_view(), name='token_refresh'),
     path('auth/logout/', LogoutView.as_view(), name='logout'),

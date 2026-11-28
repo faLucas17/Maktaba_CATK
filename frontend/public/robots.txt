@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /profil
 Disallow: /favoris
+Disallow: /administration

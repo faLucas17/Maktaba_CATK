@@ -25,16 +25,21 @@ class UserListSerializer(serializers.ModelSerializer):
 
 class UserDetailSerializer(serializers.ModelSerializer):
     active_subscription = serializers.SerializerMethodField()
+    can_access_admin = serializers.SerializerMethodField()
 
     class Meta:
         model = User
         fields = [
             'id', 'email', 'username', 'first_name', 'last_name',
             'role', 'avatar', 'phone', 'country', 'preferred_language', 'bio',
-            'active_subscription',
+            'active_subscription', 'can_access_admin',
             'is_email_verified', 'created_at', 'updated_at',
         ]
         read_only_fields = ['id', 'email', 'role', 'is_email_verified', 'created_at', 'updated_at']
+
+    def get_can_access_admin(self, obj):
+        from apps.backoffice.views import can_access_backoffice
+        return can_access_backoffice(obj)
 
     def get_active_subscription(self, obj):
         sub = obj.subscriptions.filter(status__in=[Subscription.STATUS_ACTIVE, Subscription.STATUS_TRIAL]).order_by('-created_at').first()

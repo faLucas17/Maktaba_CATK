@@ -145,6 +145,7 @@ export interface User {
   preferred_language: string;
   avatar: string | null;
   created_at?: string;
+  can_access_admin?: boolean;
 }
 
 export type FavoriteContentType = 'teaching' | 'audio' | 'video' | 'question';
