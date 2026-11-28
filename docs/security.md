@@ -1,4 +1,4 @@
-# 🔐 Checklist Sécurité OWASP — Maktaba CATK
+# 🔐 Checklist Sécurité OWASP — Bayt Al-Ilm CATK
 
 > Référence : [OWASP Top 10 2021](https://owasp.org/www-project-top-ten/)
 > Dernière révision : 2024-11
@@ -518,7 +518,7 @@ Une SSRF permet à un attaquant d'induire le serveur à faire des requêtes vers
 - [x] **Isolation réseau Docker**
   ```yaml
   networks:
-    maktaba_network:
+    baytalilm_network:
       driver: bridge
       internal: false  # Backend peut sortir (pour OAuth Google)
   ```
@@ -549,7 +549,7 @@ print('All accounts disabled')
 "
 
 # 4. Analyser les logs
-grep 'login_failed\|unauthorized' /var/log/maktaba/*.log
+grep 'login_failed\|unauthorized' /var/log/bayt-al-ilm/*.log
 
 # 5. Notifier les utilisateurs affectés
 ```

@@ -16,7 +16,7 @@
 
 <div align="center">
 
-# 🕌 Maktaba CATK
+# 🕌 Bayt Al-Ilm CATK
 
 **Bibliothèque Islamique Numérique — Centre Al-Tarbiyya Al-Kamaliyya**
 
@@ -57,7 +57,7 @@
 
 ## 📖 Description
 
-**Maktaba CATK** est la bibliothèque numérique officielle du *Centre Al-Tarbiyya Al-Kamaliyya*. Cette plateforme centralise et diffuse l'ensemble des enseignements islamiques sous forme de :
+**Bayt Al-Ilm CATK** est la bibliothèque numérique officielle du *Centre Al-Tarbiyya Al-Kamaliyya*. Cette plateforme centralise et diffuse l'ensemble des enseignements islamiques sous forme de :
 
 | Type de contenu | Description |
 |-----------------|-------------|
@@ -243,7 +243,7 @@ DEBUG=True
 ALLOWED_HOSTS=localhost,127.0.0.1
 
 # === Base de données ===
-DATABASE_URL=postgres://maktaba_user:maktaba_password_dev@db:5432/maktaba_catk
+DATABASE_URL=postgres://baytalilm_user:baytalilm_password_dev@db:5432/bayt_al_ilm_catk
 
 # === Redis (Cache + Celery) ===
 REDIS_URL=redis://redis:6379/0
@@ -251,7 +251,7 @@ REDIS_URL=redis://redis:6379/0
 # === MinIO (Stockage fichiers) ===
 MINIO_ACCESS_KEY=minioadmin
 MINIO_SECRET_KEY=minioadmin123
-MINIO_BUCKET_NAME=maktabacatk
+MINIO_BUCKET_NAME=baytalilmcatk
 MINIO_ENDPOINT=http://minio:9000
 
 # === Email (optionnel en dev) ===

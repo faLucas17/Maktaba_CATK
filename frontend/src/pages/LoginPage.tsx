@@ -41,7 +41,7 @@ const LoginPage = () => {
   };
 
   return (
-    <AuthCard title={t('auth.login_title')} subtitle="Maktaba CATK">
+    <AuthCard title={t('auth.login_title')} subtitle="Bayt Al-Ilm CATK">
       <form onSubmit={handleSubmit} className="space-y-5" noValidate>
         <Input
           type="email"

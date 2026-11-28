@@ -77,7 +77,7 @@ export const AudioPlayer = () => {
     navigator.mediaSession.metadata = new MediaMetadata({
       title,
       artist: 'Pr. Cheikh Ahmet Tidiane KEBE',
-      album: 'Maktaba CATK',
+      album: 'Bayt Al-Ilm CATK',
       artwork: currentAudio.cover_image_url
         ? [{ src: currentAudio.cover_image_url, sizes: '512x512' }]
         : [{ src: '/icon-512.png', sizes: '512x512', type: 'image/png' }],

@@ -139,21 +139,18 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     gradient: AppColors.primaryGradient,
                     shape: BoxShape.circle,
                   ),
-                  child: const Center(
-                    child: Text(
-                      'م',
-                      style: TextStyle(
-                        fontFamily: 'Amiri',
-                        fontSize: 30,
-                        color: AppColors.goldLight,
-                        fontWeight: FontWeight.bold,
-                      ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(4),
+                    child: Image.asset(
+                      'assets/images/logo-mark.png',
+                      fit: BoxFit.contain,
+                      semanticLabel: 'Bayt Al-Ilm CATK',
                     ),
                   ),
                 ),
                 const SizedBox(height: 8),
                 const Text(
-                  'Maktaba CATK',
+                  'Bayt Al-Ilm CATK',
                   style: TextStyle(fontWeight: FontWeight.w700),
                 ),
                 const Text(

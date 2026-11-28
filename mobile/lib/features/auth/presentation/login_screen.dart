@@ -62,7 +62,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Bienvenue sur Maktaba CATK',
+                      'Bienvenue sur Bayt Al-Ilm CATK',
                       style: Theme.of(context)
                           .textTheme
                           .bodyMedium
@@ -186,21 +186,18 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       color: AppColors.goldPrimary.withOpacity(0.6),
                       width: 2),
                 ),
-                child: const Center(
-                  child: Text(
-                    'م',
-                    style: TextStyle(
-                      fontFamily: 'Amiri',
-                      fontSize: 36,
-                      color: AppColors.goldLight,
-                      fontWeight: FontWeight.bold,
-                    ),
+                child: Padding(
+                  padding: const EdgeInsets.all(4),
+                  child: Image.asset(
+                    'assets/images/logo-mark.png',
+                    fit: BoxFit.contain,
+                    semanticLabel: 'Bayt Al-Ilm CATK',
                   ),
                 ),
               ),
               const SizedBox(height: 12),
               const Text(
-                'Maktaba CATK',
+                'Bayt Al-Ilm CATK',
                 style: TextStyle(
                   color: Colors.white,
                   fontSize: 20,

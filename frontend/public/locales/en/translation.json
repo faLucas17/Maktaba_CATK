@@ -15,7 +15,8 @@
     "menu": "Open menu",
     "close_menu": "Close menu",
     "language": "Change language",
-    "theme": "Change theme"
+    "theme": "Change theme",
+    "admin": "Administration"
   },
   "home": {
     "hero_title": "Digital Library of Teachings",
@@ -311,5 +312,8 @@
     "boundary_title": "An error occurred",
     "boundary_desc": "The page could not be displayed. Reload to try again.",
     "reload": "Reload the page"
+  },
+  "brand": {
+    "tagline": "Digital library"
   }
 }

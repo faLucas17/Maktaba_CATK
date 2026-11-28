@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     'apps.search',
     'apps.analytics',
     'apps.notifications',
+    'apps.backoffice',
 ]
 
 MIDDLEWARE = [
@@ -81,7 +82,7 @@ WSGI_APPLICATION = 'config.wsgi.application'
 ASGI_APPLICATION = 'config.asgi.application'
 
 DATABASES = {
-    'default': env.db('DATABASE_URL', default='postgres://postgres:postgres@localhost:5432/maktaba_catk')
+    'default': env.db('DATABASE_URL', default='postgres://postgres:postgres@localhost:5432/bayt_al_ilm_catk')
 }
 
 AUTH_PASSWORD_VALIDATORS = [
@@ -162,7 +163,7 @@ SIMPLE_JWT = {
 }
 
 SPECTACULAR_SETTINGS = {
-    'TITLE': 'Maktaba CATK API',
+    'TITLE': 'Bayt Al-Ilm CATK API',
     'DESCRIPTION': 'API pour la bibliothèque numérique des enseignements du Professeur Cheikh Ahmet Tidiane KEBE',
     'VERSION': '1.0.0',
     'SERVE_INCLUDE_SCHEMA': False,
@@ -193,7 +194,7 @@ CELERY_TIMEZONE = TIME_ZONE
 # ============================================================
 # AWS_ACCESS_KEY_ID = env('MINIO_ACCESS_KEY', default='')
 # AWS_SECRET_ACCESS_KEY = env('MINIO_SECRET_KEY', default='')
-# AWS_STORAGE_BUCKET_NAME = env('MINIO_BUCKET_NAME', default='maktabacatk')
+# AWS_STORAGE_BUCKET_NAME = env('MINIO_BUCKET_NAME', default='baytalilmcatk')
 # AWS_S3_ENDPOINT_URL = env('MINIO_ENDPOINT', default='http://localhost:9000')
 # AWS_S3_FILE_OVERWRITE = False
 # AWS_DEFAULT_ACL = 'public-read'

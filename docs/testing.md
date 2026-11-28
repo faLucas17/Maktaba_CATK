@@ -1,4 +1,4 @@
-# 🧪 Plan de Tests — Maktaba CATK
+# 🧪 Plan de Tests — Bayt Al-Ilm CATK
 
 ## Table des matières
 
@@ -533,7 +533,7 @@ mobile/
 ```dart
 // test/unit/models/teaching_test.dart
 import 'package:flutter_test/flutter_test.dart';
-import 'package:maktaba_catk/features/teachings/data/models/teaching_model.dart';
+import 'package:bayt_al_ilm_catk/features/teachings/data/models/teaching_model.dart';
 
 void main() {
   group('TeachingModel', () {
@@ -574,7 +574,7 @@ void main() {
 // test/widget/teaching_card_test.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:maktaba_catk/features/teachings/presentation/widgets/teaching_card.dart';
+import 'package:bayt_al_ilm_catk/features/teachings/presentation/widgets/teaching_card.dart';
 
 void main() {
   testWidgets('TeachingCard affiche le titre et les infos', (WidgetTester tester) async {

@@ -1,4 +1,4 @@
-# 🏗 Architecture Technique — Maktaba CATK
+# 🏗 Architecture Technique — Bayt Al-Ilm CATK
 
 ## Table des matières
 
@@ -16,7 +16,7 @@
 
 ## Vue d'ensemble
 
-Maktaba CATK adopte une architecture **multi-tier** découplée inspirée des principes de la **Clean Architecture** de Robert C. Martin. Le système est divisé en couches indépendantes qui communiquent via des interfaces définies, garantissant maintenabilité et testabilité.
+Bayt Al-Ilm CATK adopte une architecture **multi-tier** découplée inspirée des principes de la **Clean Architecture** de Robert C. Martin. Le système est divisé en couches indépendantes qui communiquent via des interfaces définies, garantissant maintenabilité et testabilité.
 
 ### Principes directeurs
 

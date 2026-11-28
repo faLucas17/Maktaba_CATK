@@ -21,6 +21,20 @@ try {
   document.documentElement.classList.add('dark');
 }
 
+// Après un nouveau déploiement Netlify, les anciens fichiers JS (avec hash) n'existent plus.
+// Un onglet resté ouvert sur l'ancienne version échoue alors en ouvrant une page
+// (« 'text/html' is not a valid JavaScript MIME type » sur Safari). On recharge UNE fois
+// pour récupérer la nouvelle version, au lieu d'afficher une erreur.
+window.addEventListener('vite:preloadError', (event) => {
+  event.preventDefault();
+  const KEY = 'catk-chunk-reload-at';
+  const last = Number(sessionStorage.getItem(KEY) || 0);
+  if (Date.now() - last > 10_000) {
+    sessionStorage.setItem(KEY, String(Date.now()));
+    window.location.reload();
+  }
+});
+
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <App />

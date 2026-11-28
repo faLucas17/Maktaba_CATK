@@ -8,16 +8,16 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:maktaba_catk/app.dart';
+import 'package:bayt_al_ilm_catk/app.dart';
 
 void main() {
   testWidgets('App renders', (WidgetTester tester) async {
     await tester.pumpWidget(
       const ProviderScope(
-        child: MaktabaCatkApp(),
+        child: BaytAlIlmCatkApp(),
       ),
     );
 
-    expect(find.byType(MaktabaCatkApp), findsOneWidget);
+    expect(find.byType(BaytAlIlmCatkApp), findsOneWidget);
   });
 }

@@ -10,7 +10,7 @@ def health(request):
 
 def api_root_info(request):
     return JsonResponse({
-        'name': 'Maktaba CATK API',
+        'name': 'Bayt Al-Ilm CATK API',
         'version': '1.0',
         'api': '/api/v1/',
         'health': '/api/v1/health/',

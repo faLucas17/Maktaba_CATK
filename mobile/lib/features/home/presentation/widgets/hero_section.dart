@@ -73,15 +73,12 @@ class HeroSection extends StatelessWidget {
               border: Border.all(
                   color: AppColors.goldPrimary.withOpacity(0.5), width: 2),
             ),
-            child: const Center(
-              child: Text(
-                'م',
-                style: TextStyle(
-                  fontFamily: 'Amiri',
-                  fontSize: 44,
-                  color: AppColors.goldLight,
-                  fontWeight: FontWeight.bold,
-                ),
+            child: Padding(
+              padding: const EdgeInsets.all(5),
+              child: Image.asset(
+                'assets/images/logo-mark.png',
+                fit: BoxFit.contain,
+                semanticLabel: 'Bayt Al-Ilm CATK',
               ),
             ),
           ),

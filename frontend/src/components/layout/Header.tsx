@@ -3,7 +3,7 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Search, Sun, Moon, Globe, User, LogOut, Menu, X, BookOpen,
+  Search, Sun, Moon, Globe, User, LogOut, Menu, X, BookOpen, ShieldCheck,
   Headphones, Video, HelpCircle, ChevronDown, Heart, Home,
 } from 'lucide-react';
 import { useUIStore } from '../../stores/uiStore';
@@ -107,11 +107,11 @@ export const Header = () => {
       <header className="sticky top-0 z-40 bg-[var(--surface)]/95 backdrop-blur-md border-b border-[var(--border-light)] shadow-sm pt-[env(safe-area-inset-top)]">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 gap-2 sm:gap-4">
-            <Link to="/" className="flex items-center gap-2 flex-shrink-0 min-w-0" aria-label="Maktaba CATK">
+            <Link to="/" className="flex items-center gap-2 flex-shrink-0 min-w-0" aria-label="Bayt Al-Ilm CATK">
               <img src={LogoMark} alt="" width={44} height={44} className="h-10 w-10 sm:h-11 sm:w-11 object-contain" />
               <span className="hidden sm:flex flex-col leading-tight">
-                <span className="font-bold text-[var(--text-primary)] tracking-wide">MAKTABA CATK</span>
-                <span className="text-[10px] text-gold font-medium">مكتبة · Bibliothèque numérique</span>
+                <span className="font-bold text-[var(--text-primary)] tracking-wide">BAYT AL-ILM CATK</span>
+                <span className="text-[10px] text-gold font-medium"><span lang="ar">بيت العلم</span> · {t('brand.tagline')}</span>
               </span>
             </Link>
 
@@ -243,6 +243,7 @@ export const Header = () => {
                           { to: '/', icon: <Home size={15} />, label: t('nav.home') },
                           { to: '/profil', icon: <User size={15} />, label: t('nav.profile') },
                           { to: '/favoris', icon: <Heart size={15} />, label: t('nav.favorites') },
+                          ...(user?.can_access_admin ? [{ to: '/administration', icon: <ShieldCheck size={15} />, label: t('nav.admin') }] : []),
                         ].map((item) => (
                           <Link
                             key={item.to}
@@ -324,6 +325,7 @@ export const Header = () => {
                     ? [
                         { to: '/favoris', label: t('nav.favorites'), icon: <Heart size={16} /> },
                         { to: '/profil', label: t('nav.profile'), icon: <User size={16} /> },
+                        ...(user?.can_access_admin ? [{ to: '/administration', label: t('nav.admin'), icon: <ShieldCheck size={16} /> }] : []),
                       ]
                     : []),
                 ].map((link) => (
