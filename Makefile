@@ -1,7 +1,7 @@
 .PHONY: help dev prod stop logs clean migrate seed test
 
 help:
-	@echo "🕌 Maktaba CATK - Available commands:"
+	@echo "🕌 Bayt Al-Ilm CATK - Available commands:"
 	@echo ""
 	@echo "  make dev      - Start development environment"
 	@echo "  make prod     - Start production environment"

@@ -1,4 +1,4 @@
-# 🚀 Guide de Déploiement — Maktaba CATK
+# 🚀 Guide de Déploiement — Bayt Al-Ilm CATK
 
 ## Table des matières
 
@@ -94,9 +94,9 @@ sudo systemctl start fail2ban
 
 ```bash
 # 1. Cloner le dépôt
-sudo mkdir -p /opt/maktaba-catk
-sudo chown $USER:$USER /opt/maktaba-catk
-cd /opt/maktaba-catk
+sudo mkdir -p /opt/bayt-al-ilm-catk
+sudo chown $USER:$USER /opt/bayt-al-ilm-catk
+cd /opt/bayt-al-ilm-catk
 git clone https://github.com/catk/Maktaba_CATK.git .
 
 # 2. Configurer les variables d'environnement de production
@@ -113,10 +113,10 @@ DEBUG=False
 ALLOWED_HOSTS=catk.org,www.catk.org
 
 # === Base de données PostgreSQL ===
-DB_NAME=maktaba_catk
-DB_USER=maktaba_user
+DB_NAME=bayt_al_ilm_catk
+DB_USER=baytalilm_user
 DB_PASSWORD=$(openssl rand -base64 32)
-DATABASE_URL=postgres://maktaba_user:${DB_PASSWORD}@db:5432/maktaba_catk
+DATABASE_URL=postgres://baytalilm_user:${DB_PASSWORD}@db:5432/bayt_al_ilm_catk
 
 # === Redis ===
 REDIS_PASSWORD=$(openssl rand -base64 24)
@@ -125,7 +125,7 @@ REDIS_URL=redis://:${REDIS_PASSWORD}@redis:6379/0
 # === MinIO ===
 MINIO_ACCESS_KEY=$(openssl rand -hex 20)
 MINIO_SECRET_KEY=$(openssl rand -base64 40)
-MINIO_BUCKET_NAME=maktabacatk
+MINIO_BUCKET_NAME=baytalilmcatk
 MINIO_ENDPOINT=http://minio:9000
 MINIO_EXTERNAL_URL=https://media.catk.org
 
@@ -134,7 +134,7 @@ EMAIL_HOST=smtp.gmail.com
 EMAIL_PORT=587
 EMAIL_HOST_USER=contact@catk.org
 EMAIL_HOST_PASSWORD=xxxx_xxxx_xxxx_xxxx
-DEFAULT_FROM_EMAIL=Maktaba CATK <contact@catk.org>
+DEFAULT_FROM_EMAIL=Bayt Al-Ilm CATK <contact@catk.org>
 
 # === CORS ===
 CORS_ALLOWED_ORIGINS=https://catk.org,https://www.catk.org
@@ -178,7 +178,7 @@ sudo certbot certonly --standalone \
 # Renouvellement automatique
 sudo crontab -e
 # Ajouter :
-# 0 3 * * * certbot renew --quiet --deploy-hook "docker compose -f /opt/maktaba-catk/docker-compose.prod.yml restart nginx"
+# 0 3 * * * certbot renew --quiet --deploy-hook "docker compose -f /opt/bayt-al-ilm-catk/docker-compose.prod.yml restart nginx"
 ```
 
 ### Option 2 : Certificat commercial (wildcard)
@@ -217,7 +217,7 @@ ssl_stapling_verify on;
 ## Démarrage des containers
 
 ```bash
-cd /opt/maktaba-catk
+cd /opt/bayt-al-ilm-catk
 
 # 1. Build des images
 docker compose -f docker-compose.prod.yml build
@@ -308,7 +308,7 @@ Cache → Browser Cache TTL → 4h pour assets
 #!/bin/bash
 set -e
 
-BACKUP_DIR="/opt/backups/maktaba-catk"
+BACKUP_DIR="/opt/backups/bayt-al-ilm-catk"
 DATE=$(date +%Y%m%d_%H%M%S)
 RETENTION_DAYS=30
 
@@ -316,17 +316,17 @@ mkdir -p "$BACKUP_DIR"
 
 # === Sauvegarde PostgreSQL ===
 echo "📦 Sauvegarde PostgreSQL..."
-docker compose -f /opt/maktaba-catk/docker-compose.prod.yml exec -T db \
-    pg_dump -U maktaba_user maktaba_catk \
+docker compose -f /opt/bayt-al-ilm-catk/docker-compose.prod.yml exec -T db \
+    pg_dump -U baytalilm_user bayt_al_ilm_catk \
     | gzip > "$BACKUP_DIR/db_$DATE.sql.gz"
 
 # === Sauvegarde MinIO (médias) ===
 echo "📦 Sauvegarde MinIO..."
 docker run --rm \
-    --network maktaba_network \
+    --network baytalilm_network \
     -v "$BACKUP_DIR:/backup" \
     minio/mc:latest \
-    mirror minio/maktabacatk "/backup/media_$DATE/"
+    mirror minio/baytalilmcatk "/backup/media_$DATE/"
 
 # Compresser les médias
 tar -czf "$BACKUP_DIR/media_$DATE.tar.gz" "$BACKUP_DIR/media_$DATE/"
@@ -349,10 +349,10 @@ sudo crontab -e
 
 ```cron
 # Sauvegarde quotidienne à 2h du matin
-0 2 * * * /opt/maktaba-catk/scripts/backup.sh >> /var/log/maktaba-backup.log 2>&1
+0 2 * * * /opt/bayt-al-ilm-catk/scripts/backup.sh >> /var/log/bayt-al-ilm-backup.log 2>&1
 
 # Renouvellement SSL (3h du matin)
-0 3 * * * certbot renew --quiet --deploy-hook "docker compose -f /opt/maktaba-catk/docker-compose.prod.yml restart nginx"
+0 3 * * * certbot renew --quiet --deploy-hook "docker compose -f /opt/bayt-al-ilm-catk/docker-compose.prod.yml restart nginx"
 ```
 
 ### Sauvegarde hors-site (recommandé)
@@ -361,7 +361,7 @@ sudo crontab -e
 # Synchronisation vers un bucket S3/Backblaze B2
 pip install rclone
 rclone config  # Configurer destination distante
-rclone sync /opt/backups/maktaba-catk remote:maktabacatkbackups
+rclone sync /opt/backups/bayt-al-ilm-catk remote:baytalilmcatkbackups
 ```
 
 ---
@@ -437,12 +437,12 @@ docker compose -f docker-compose.prod.yml logs -f backend
 
 # Métriques PostgreSQL
 docker compose -f docker-compose.prod.yml exec db \
-    psql -U maktaba_user maktaba_catk \
-    -c "SELECT COUNT(*), pg_size_pretty(pg_database_size('maktaba_catk'));"
+    psql -U baytalilm_user bayt_al_ilm_catk \
+    -c "SELECT COUNT(*), pg_size_pretty(pg_database_size('bayt_al_ilm_catk'));"
 
 # Connexions actives
 docker compose -f docker-compose.prod.yml exec db \
-    psql -U maktaba_user maktaba_catk \
+    psql -U baytalilm_user bayt_al_ilm_catk \
     -c "SELECT count(*) FROM pg_stat_activity WHERE state = 'active';"
 ```
 
@@ -457,7 +457,7 @@ docker compose -f docker-compose.prod.yml exec db \
 # scripts/deploy.sh
 set -e
 
-cd /opt/maktaba-catk
+cd /opt/bayt-al-ilm-catk
 
 echo "🔄 Début du déploiement zero-downtime..."
 
@@ -507,7 +507,7 @@ deploy:
   steps:
     - name: Deploy via SSH
       run: |
-        cd /opt/maktaba-catk
+        cd /opt/bayt-al-ilm-catk
         ./scripts/deploy.sh
 ```
 
@@ -519,7 +519,7 @@ En cas de problème après un déploiement :
 
 ```bash
 # 1. Revenir à la version précédente (Git)
-cd /opt/maktaba-catk
+cd /opt/bayt-al-ilm-catk
 git log --oneline -10           # Trouver le commit précédent
 git checkout <PREVIOUS_COMMIT>  # Ou git revert HEAD
 
@@ -592,20 +592,20 @@ sudo find /var/lib/docker/containers/ -name "*.log" -size +100M \
 ```bash
 # Vérifier les requêtes lentes
 docker compose -f docker-compose.prod.yml exec db \
-    psql -U maktaba_user maktaba_catk \
+    psql -U baytalilm_user bayt_al_ilm_catk \
     -c "SELECT query, mean_exec_time, calls FROM pg_stat_statements ORDER BY mean_exec_time DESC LIMIT 10;"
 
 # ANALYZE pour mettre à jour les statistiques
 docker compose -f docker-compose.prod.yml exec db \
-    psql -U maktaba_user maktaba_catk -c "ANALYZE;"
+    psql -U baytalilm_user bayt_al_ilm_catk -c "ANALYZE;"
 
 # VACUUM pour récupérer l'espace
 docker compose -f docker-compose.prod.yml exec db \
-    psql -U maktaba_user maktaba_catk -c "VACUUM ANALYZE;"
+    psql -U baytalilm_user bayt_al_ilm_catk -c "VACUUM ANALYZE;"
 ```
 
 ### Contacts support
 
 - 📧 **Infrastructure :** devops@catk.org
 - 📧 **Sécurité :** security@catk.org
-- 💬 **Slack :** #maktaba-catk-ops
+- 💬 **Slack :** #bayt-al-ilm-catk-ops

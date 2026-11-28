@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.example" "\0"
-            VALUE "FileDescription", "maktaba_catk" "\0"
+            VALUE "CompanyName", "CATK" "\0"
+            VALUE "FileDescription", "Bayt Al-Ilm CATK" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "maktaba_catk" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 com.example. All rights reserved." "\0"
-            VALUE "OriginalFilename", "maktaba_catk.exe" "\0"
-            VALUE "ProductName", "maktaba_catk" "\0"
+            VALUE "InternalName", "Bayt Al-Ilm CATK" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 CATK. All rights reserved." "\0"
+            VALUE "OriginalFilename", "bayt_al_ilm_catk.exe" "\0"
+            VALUE "ProductName", "Bayt Al-Ilm CATK" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

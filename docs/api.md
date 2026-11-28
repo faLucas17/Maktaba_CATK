@@ -1,4 +1,4 @@
-# 📡 Documentation API — Maktaba CATK
+# 📡 Documentation API — Bayt Al-Ilm CATK
 
 ## Informations générales
 
@@ -355,7 +355,7 @@ Incrémente le compteur de téléchargement et retourne l'URL de téléchargemen
 **Réponse 200 OK :**
 ```json
 {
-  "download_url": "https://minio.catk.org/maktabacatk/teachings/piliers-islam.pdf?X-Amz-Signature=...",
+  "download_url": "https://minio.catk.org/baytalilmcatk/teachings/piliers-islam.pdf?X-Amz-Signature=...",
   "expires_in": 3600,
   "filename": "piliers-islam.pdf"
 }
@@ -422,7 +422,7 @@ Retourne le détail d'un audio avec l'URL de streaming.
   "title_en": "Morning Dhikr",
   "title_ar": "أذكار الصباح",
   "category": { "id": "...", "name_fr": "Dhikr & Wird", "slug": "dhikr-wird" },
-  "audio_stream_url": "https://minio.catk.org/maktabacatk/audios/dhikr-matin.mp3?...",
+  "audio_stream_url": "https://minio.catk.org/baytalilmcatk/audios/dhikr-matin.mp3?...",
   "cover_image": "https://catk.org/media/audios/covers/dhikr-matin.jpg",
   "language": "ar",
   "duration": "00:15:30",
@@ -582,7 +582,7 @@ Retourne le détail d'une question avec ses réponses audio.
   "answers": [
     {
       "id": "answer-uuid-001",
-      "audio_stream_url": "https://minio.catk.org/maktabacatk/answers/qa-001-fr.mp3?...",
+      "audio_stream_url": "https://minio.catk.org/baytalilmcatk/answers/qa-001-fr.mp3?...",
       "duration": "00:08:45",
       "transcript_fr": "Bismillah. En ce qui concerne le jeûne du diabétique...",
       "transcript_en": "Bismillah. Regarding the fasting of the diabetic person...",

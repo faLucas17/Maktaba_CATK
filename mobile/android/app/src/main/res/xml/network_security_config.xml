@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <network-security-config>
     <domain-config cleartextTrafficPermitted="false">
-        <domain includeSubdomains="true">api.maktaba-catk.com</domain>
-        <domain includeSubdomains="true">media.maktaba-catk.com</domain>
+        <domain includeSubdomains="true">onrender.com</domain>
+        <domain includeSubdomains="true">r2.dev</domain>
     </domain-config>
 </network-security-config>

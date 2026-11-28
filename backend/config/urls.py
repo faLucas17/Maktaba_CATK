@@ -8,8 +8,8 @@ from drf_spectacular.views import SpectacularAPIView, SpectacularRedocView, Spec
 from apps.core.media_views import serve_media
 from apps.core.views import api_root_info
 
-admin.site.site_header = 'Maktaba CATK — Administration'
-admin.site.site_title = 'Maktaba CATK'
+admin.site.site_header = 'Bayt Al-Ilm CATK - Administration'
+admin.site.site_title = 'Bayt Al-Ilm CATK'
 admin.site.index_title = 'Gestion de la bibliothèque'
 
 urlpatterns = [

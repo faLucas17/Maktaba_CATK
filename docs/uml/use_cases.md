@@ -1,4 +1,4 @@
-# 📊 Diagrammes UML — Maktaba CATK
+# 📊 Diagrammes UML — Bayt Al-Ilm CATK
 
 ## Table des matières
 

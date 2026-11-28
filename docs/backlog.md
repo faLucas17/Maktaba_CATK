@@ -1,4 +1,4 @@
-# 📋 Backlog Agile — Maktaba CATK
+# 📋 Backlog Agile — Bayt Al-Ilm CATK
 
 > **Méthodologie :** Scrum · **Durée sprint :** 2 semaines · **Vélocité estimée :** 30 points/sprint
 

@@ -15,7 +15,8 @@
     "menu": "Ouvrir le menu",
     "close_menu": "Fermer le menu",
     "language": "Changer de langue",
-    "theme": "Changer de thème"
+    "theme": "Changer de thème",
+    "admin": "Administration"
   },
   "home": {
     "hero_title": "Bibliothèque Numérique des Enseignements",
@@ -311,5 +312,8 @@
     "boundary_title": "Une erreur s'est produite",
     "boundary_desc": "La page n'a pas pu s'afficher. Rechargez pour réessayer.",
     "reload": "Recharger la page"
+  },
+  "brand": {
+    "tagline": "Bibliothèque numérique"
   }
 }

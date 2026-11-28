@@ -16,7 +16,7 @@ const RELOAD_FLAG = 'catk-chunk-reload';
 
 /** Après un nouveau déploiement Netlify, les anciens fichiers JS n'existent plus : on recharge une fois. */
 const isChunkError = (error: Error) =>
-  /Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module|ChunkLoadError/i.test(
+  /Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module|ChunkLoadError|not a valid JavaScript MIME type|Unable to preload|Load failed/i.test(
     error?.message || ''
   );
 

@@ -77,7 +77,7 @@ class _SplashScreenState extends State<SplashScreen>
                   child: Column(
                     children: [
                       const Text(
-                        'Maktaba CATK',
+                        'Bayt Al-Ilm CATK',
                         style: TextStyle(
                           fontSize: 30,
                           fontWeight: FontWeight.w800,
@@ -138,20 +138,12 @@ class _SplashScreenState extends State<SplashScreen>
           ),
         ],
       ),
-      child: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              'م',
-              style: TextStyle(
-                fontFamily: 'Amiri',
-                fontSize: 52,
-                color: AppColors.goldLight,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ],
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Image.asset(
+          'assets/images/logo-mark.png',
+          fit: BoxFit.contain,
+          semanticLabel: 'Bayt Al-Ilm CATK',
         ),
       ),
     );

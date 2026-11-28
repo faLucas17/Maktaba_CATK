@@ -3,7 +3,7 @@ version: '3.9'
 services:
   db:
     image: postgres:16-alpine
-    container_name: maktaba_db_prod
+    container_name: baytalilm_db_prod
     environment:
       POSTGRES_DB: ${DB_NAME}
       POSTGRES_USER: ${DB_USER}
@@ -11,22 +11,22 @@ services:
     volumes:
       - postgres_data_prod:/var/lib/postgresql/data
     networks:
-      - maktaba_network_prod
+      - baytalilm_network_prod
     restart: unless-stopped
 
   redis:
     image: redis:7-alpine
-    container_name: maktaba_redis_prod
+    container_name: baytalilm_redis_prod
     command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD}
     volumes:
       - redis_data_prod:/data
     networks:
-      - maktaba_network_prod
+      - baytalilm_network_prod
     restart: unless-stopped
 
   minio:
     image: minio/minio:latest
-    container_name: maktaba_minio_prod
+    container_name: baytalilm_minio_prod
     command: server /data --console-address ":9001"
     environment:
       MINIO_ROOT_USER: ${MINIO_ACCESS_KEY}
@@ -34,7 +34,7 @@ services:
     volumes:
       - minio_data_prod:/data
     networks:
-      - maktaba_network_prod
+      - baytalilm_network_prod
     restart: unless-stopped
 
   backend:
@@ -42,7 +42,7 @@ services:
       context: ./backend
       dockerfile: Dockerfile
       target: production
-    container_name: maktaba_backend_prod
+    container_name: baytalilm_backend_prod
     command: gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 4 --worker-class gthread --threads 2 --timeout 120
     volumes:
       - media_data_prod:/app/media
@@ -53,7 +53,7 @@ services:
       - db
       - redis
     networks:
-      - maktaba_network_prod
+      - baytalilm_network_prod
     restart: unless-stopped
 
   celery_worker:
@@ -61,7 +61,7 @@ services:
       context: ./backend
       dockerfile: Dockerfile
       target: production
-    container_name: maktaba_celery_worker_prod
+    container_name: baytalilm_celery_worker_prod
     command: celery -A config worker -l warning -Q default,high_priority --concurrency 4
     env_file:
       - .env.prod
@@ -69,7 +69,7 @@ services:
       - backend
       - redis
     networks:
-      - maktaba_network_prod
+      - baytalilm_network_prod
     restart: unless-stopped
 
   frontend:
@@ -77,13 +77,13 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
       target: production
-    container_name: maktaba_frontend_prod
+    container_name: baytalilm_frontend_prod
     networks:
-      - maktaba_network_prod
+      - baytalilm_network_prod
 
   nginx:
     image: nginx:1.27-alpine
-    container_name: maktaba_nginx_prod
+    container_name: baytalilm_nginx_prod
     volumes:
       - ./nginx/nginx.prod.conf:/etc/nginx/nginx.conf:ro
       - ./nginx/ssl:/etc/nginx/ssl:ro
@@ -96,7 +96,7 @@ services:
       - backend
       - frontend
     networks:
-      - maktaba_network_prod
+      - baytalilm_network_prod
     restart: unless-stopped
 
 volumes:
@@ -107,5 +107,5 @@ volumes:
   static_data_prod:
 
 networks:
-  maktaba_network_prod:
+  baytalilm_network_prod:
     driver: bridge

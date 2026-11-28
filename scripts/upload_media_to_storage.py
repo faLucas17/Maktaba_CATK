@@ -7,7 +7,7 @@ Copie backend/media/ vers le stockage S3 (Supabase Storage) en gardant les même
   export AWS_SECRET_ACCESS_KEY="..."
   export AWS_S3_ENDPOINT_URL="https://<ref>.storage.supabase.co/storage/v1/s3"
   export AWS_S3_REGION_NAME="eu-west-3"          # la région affichée par Supabase
-  export AWS_STORAGE_BUCKET_NAME="maktaba-media"
+  export AWS_STORAGE_BUCKET_NAME="bayt-al-ilm-media"
   python scripts/upload_media_to_storage.py
 
 Ne mettez JAMAIS ces clés dans un fichier du dépôt.

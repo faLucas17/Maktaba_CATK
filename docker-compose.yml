@@ -1,30 +1,30 @@
 services:
   db:
     image: postgres:16-alpine
-    container_name: maktaba_db
+    container_name: baytalilm_db
     environment:
-      POSTGRES_DB: maktaba_catk
-      POSTGRES_USER: maktaba_user
-      POSTGRES_PASSWORD: maktaba_password_dev
+      POSTGRES_DB: bayt_al_ilm_catk
+      POSTGRES_USER: baytalilm_user
+      POSTGRES_PASSWORD: baytalilm_password_dev
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./scripts/init_db.sql:/docker-entrypoint-initdb.d/init.sql
     ports:
       - "5434:5432"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U maktaba_user -d maktaba_catk"]
+      test: ["CMD-SHELL", "pg_isready -U baytalilm_user -d bayt_al_ilm_catk"]
       interval: 10s
       timeout: 5s
       retries: 5
     networks:
-      - maktaba_network
+      - baytalilm_network
     dns:
       - 8.8.8.8
       - 1.1.1.1
 
   redis:
     image: redis:7-alpine
-    container_name: maktaba_redis
+    container_name: baytalilm_redis
     command: redis-server --appendonly yes
     volumes:
       - redis_data:/data
@@ -36,14 +36,14 @@ services:
       timeout: 5s
       retries: 5
     networks:
-      - maktaba_network
+      - baytalilm_network
     dns:
       - 8.8.8.8
       - 1.1.1.1
 
   minio:
     image: minio/minio:latest
-    container_name: maktaba_minio
+    container_name: baytalilm_minio
     command: server /data --console-address ":9001"
     environment:
       MINIO_ROOT_USER: minioadmin
@@ -59,7 +59,7 @@ services:
       timeout: 20s
       retries: 3
     networks:
-      - maktaba_network
+      - baytalilm_network
     dns:
       - 8.8.8.8
       - 1.1.1.1
@@ -69,7 +69,7 @@ services:
       context: ./backend
       dockerfile: Dockerfile
       target: development
-    container_name: maktaba_backend
+    container_name: baytalilm_backend
     command: python manage.py runserver 0.0.0.0:8000
     volumes:
       - ./backend:/app
@@ -86,7 +86,7 @@ services:
       minio:
         condition: service_healthy
     networks:
-      - maktaba_network
+      - baytalilm_network
     dns:
       - 8.8.8.8
       - 1.1.1.1
@@ -99,7 +99,7 @@ services:
       context: ./backend
       dockerfile: Dockerfile
       target: development
-    container_name: maktaba_celery_worker
+    container_name: baytalilm_celery_worker
     command: celery -A config worker -l info -Q default,high_priority
     volumes:
       - ./backend:/app
@@ -109,7 +109,7 @@ services:
       - backend
       - redis
     networks:
-      - maktaba_network
+      - baytalilm_network
     dns:
       - 8.8.8.8
       - 1.1.1.1
@@ -122,7 +122,7 @@ services:
       context: ./backend
       dockerfile: Dockerfile
       target: development
-    container_name: maktaba_celery_beat
+    container_name: baytalilm_celery_beat
     command: celery -A config beat -l info
     volumes:
       - ./backend:/app
@@ -132,7 +132,7 @@ services:
       - backend
       - redis
     networks:
-      - maktaba_network
+      - baytalilm_network
     dns:
       - 8.8.8.8
       - 1.1.1.1
@@ -145,7 +145,7 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
       target: development
-    container_name: maktaba_frontend
+    container_name: baytalilm_frontend
     command: npm run dev -- --host
     volumes:
       - ./frontend:/app
@@ -155,14 +155,14 @@ services:
     environment:
       - VITE_API_URL=http://localhost:8080/api/v1
     networks:
-      - maktaba_network
+      - baytalilm_network
     dns:
       - 8.8.8.8
       - 1.1.1.1
 
   nginx:
     image: nginx:1.27-alpine
-    container_name: maktaba_nginx
+    container_name: baytalilm_nginx
     volumes:
       - ./nginx/nginx.dev.conf:/etc/nginx/nginx.conf:ro
       - media_data:/var/www/media:ro
@@ -172,7 +172,7 @@ services:
       - backend
       - frontend
     networks:
-      - maktaba_network
+      - baytalilm_network
     dns:
       - 8.8.8.8
       - 1.1.1.1
@@ -184,7 +184,7 @@ volumes:
   media_data:
 
 networks:
-  maktaba_network:
+  baytalilm_network:
     driver: bridge
     driver_opts:
       com.docker.network.driver.mtu: 1500

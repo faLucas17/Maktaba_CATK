@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Create MinIO buckets for Maktaba CATK"""
+"""Create MinIO buckets for Bayt Al-Ilm CATK"""
 import boto3
 from botocore.client import Config
 
@@ -13,7 +13,7 @@ def create_buckets():
         region_name='us-east-1'
     )
     
-    buckets = ['maktabacatk', 'maktabacatkmedia', 'maktabacatkbackups']
+    buckets = ['baytalilmcatk', 'baytalilmcatkmedia', 'baytalilmcatkbackups']
     
     for bucket in buckets:
         try:

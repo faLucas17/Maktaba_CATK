@@ -68,10 +68,10 @@ class UserService:
         if not safe_cache_set(f'email_verify_{token}', str(user.id), timeout=86400):
             return
         safe_send_mail(
-            'Vérifiez votre adresse email - Maktaba CATK',
+            'Vérifiez votre adresse email - Bayt Al-Ilm CATK',
             f'Assalamou aleykoum {user.username},\n\n'
             f'Cliquez sur ce lien pour vérifier votre email : '
-            f'{settings.FRONTEND_URL}/verifier-email?token={token}\n\nMaktaba CATK',
+            f'{settings.FRONTEND_URL}/verifier-email?token={token}\n\nBayt Al-Ilm CATK',
             [user.email],
         )
 
@@ -96,7 +96,7 @@ class UserService:
         if not safe_cache_set(f'pwd_reset_{token}', str(user.id), timeout=3600):
             return False
         safe_send_mail(
-            'Réinitialisation de mot de passe - Maktaba CATK',
+            'Réinitialisation de mot de passe - Bayt Al-Ilm CATK',
             'Cliquez sur ce lien pour réinitialiser votre mot de passe (valable 1 heure) : '
             f'{settings.FRONTEND_URL}/reinitialiser-mot-de-passe?token={token}\n\n'
             "Si vous n'êtes pas à l'origine de cette demande, ignorez cet email.",
