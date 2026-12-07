@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { MapPin, Mail, Phone, BookMarked } from 'lucide-react';
 import LogoMark from '../../assets/logo-mark.png';
+import { KsjiLink } from '../common/KsjiLink';
 
 const EMAIL = 'cheikhtidanekebe.professeur@gmail.com';
 const PHONE_DISPLAY = '+221 77 513 69 26';
@@ -43,6 +44,7 @@ export const ProfessorProfile = () => {
                 </a>
               </li>
             </ul>
+            <KsjiLink className="mt-6 text-start max-w-sm mx-auto lg:mx-0" />
           </div>
 
           {/* Présentation */}

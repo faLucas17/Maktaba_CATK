@@ -241,15 +241,8 @@ def finalize_question(question):
     if question.is_published and question.status == Question.STATUS_PENDING and question.answers.exists():
         question.status = Question.STATUS_ANSWERED
         question.save(update_fields=['status'])
-        if question.submitter_email:
-            url = f'{settings.FRONTEND_URL}/questions/{question.id}'
-            safe_send_mail(
-                'Votre question a reçu une réponse - Bayt Al-Ilm CATK',
-                f'Assalamou aleykoum {question.submitter_name or ""},\n\n'
-                f'Le Professeur a répondu à votre question « {question.title_fr} ».\n'
-                f'Écoutez / lisez la réponse ici : {url}\n\nBayt Al-Ilm CATK',
-                [question.submitter_email],
-            )
+        from apps.core import emails
+        emails.question_answered(question)
         return True
     return False
 

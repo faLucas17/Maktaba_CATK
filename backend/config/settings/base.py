@@ -244,6 +244,8 @@ EMAIL_BACKEND = env(
 DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL', default='noreply@catk.org')
 # Adresse qui reçoit les nouvelles questions des visiteurs (optionnel)
 QUESTIONS_NOTIFY_EMAIL = env('QUESTIONS_NOTIFY_EMAIL', default='')
+# Adresse qui reçoit les réponses quand un utilisateur clique sur « Répondre » (ex. contactksji@gmail.com)
+EMAIL_REPLY_TO = env('EMAIL_REPLY_TO', default='')
 FRONTEND_URL = env('FRONTEND_URL', default='http://localhost:3000')
 
 LOCALE_PATHS = [BASE_DIR / 'locale']

@@ -100,14 +100,10 @@ class QuestionViewSet(viewsets.ModelViewSet):
             submitter_language=lang,
         )
 
-        notify = getattr(settings, 'QUESTIONS_NOTIFY_EMAIL', '')
-        if notify:
-            safe_send_mail(
-                f'Nouvelle question sur Bayt Al-Ilm CATK : {question.title_fr[:80]}',
-                f"De : {question.submitter_name or 'Anonyme'} <{question.submitter_email}>\n\n"
-                f'{data["question"]}\n\nRépondez depuis l\'administration Django.',
-                [notify],
-            )
+        # Alerte à l'équipe + accusé de réception au visiteur (dans sa langue)
+        from apps.core import emails
+        emails.new_question_alert(question, data['question'])
+        emails.question_received(question)
 
         return Response(
             {'id': str(question.id), 'detail': 'Votre question a bien été envoyée. Merci !'},

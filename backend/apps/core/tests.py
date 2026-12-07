@@ -34,6 +34,8 @@ class FeedbackRegressionTests(TestCase):
         shutil.rmtree(TMP_MEDIA, ignore_errors=True)
 
     def setUp(self):
+        from django.core.cache import cache
+        cache.clear()  # remet à zéro les limites de requêtes entre les tests
         self.client = APIClient()
 
     def register(self, email='Test@Example.com', username='manou', password='Sal4m-Aleykoum'):

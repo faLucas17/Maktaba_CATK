@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { BookOpen, Headphones, Video, HelpCircle, Mail, Globe } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage';
 import Logo from '../../assets/logo.png';
+import { KsjiLink } from '../common/KsjiLink';
+import { CONTACT_EMAIL } from '../../config/links';
 
 const LANGS = [
   { code: 'fr', label: 'Français' },
@@ -22,11 +24,13 @@ export const Footer = () => {
             <img src={Logo} alt="Bayt Al-Ilm CATK" width={160} height={160} loading="lazy" className="h-32 w-auto object-contain mb-3 rounded-2xl dark:bg-[#FFFBF0] dark:p-2 dark:shadow-md" />
             <p className="text-[var(--text-secondary)] text-sm leading-relaxed max-w-sm">{t('footer.description')}</p>
             <a
-              href="mailto:contact@catk.org"
+              href={`mailto:${CONTACT_EMAIL}`}
               className="inline-flex items-center gap-1.5 mt-4 text-sm text-[var(--text-secondary)] hover:text-primary transition-colors"
+              dir="ltr"
             >
-              <Mail size={14} /> contact@catk.org
+              <Mail size={14} /> {CONTACT_EMAIL}
             </a>
+            <KsjiLink compact className="mt-4 max-w-sm" />
           </div>
 
           <div>
