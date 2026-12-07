@@ -2,9 +2,10 @@ import logging
 
 from django.conf import settings
 from django.core.cache import cache
-from django.core.mail import send_mail
 from django.utils.crypto import get_random_string
 from rest_framework_simplejwt.tokens import RefreshToken
+
+from apps.core import emails
 
 from .models import User
 from .repositories import UserRepository
@@ -38,16 +39,8 @@ def safe_cache_delete(key):
 
 
 def safe_send_mail(subject, message, recipients):
-    try:
-        send_mail(
-            subject=subject,
-            message=message,
-            from_email=settings.DEFAULT_FROM_EMAIL,
-            recipient_list=recipients,
-            fail_silently=True,
-        )
-    except Exception:  # pragma: no cover
-        logger.exception("Envoi d'email impossible")
+    """Envoi simple en texte (avec « Répondre à »). Ne lève jamais d'erreur."""
+    return emails.deliver(subject, message, recipients)
 
 
 class UserService:
@@ -67,13 +60,7 @@ class UserService:
         token = get_random_string(64)
         if not safe_cache_set(f'email_verify_{token}', str(user.id), timeout=86400):
             return
-        safe_send_mail(
-            'Vérifiez votre adresse email - Bayt Al-Ilm CATK',
-            f'Assalamou aleykoum {user.username},\n\n'
-            f'Cliquez sur ce lien pour vérifier votre email : '
-            f'{settings.FRONTEND_URL}/verifier-email?token={token}\n\nBayt Al-Ilm CATK',
-            [user.email],
-        )
+        emails.verification(user, token)
 
     def verify_email(self, token: str) -> bool:
         user_id = safe_cache_get(f'email_verify_{token}')
@@ -95,13 +82,7 @@ class UserService:
         token = get_random_string(64)
         if not safe_cache_set(f'pwd_reset_{token}', str(user.id), timeout=3600):
             return False
-        safe_send_mail(
-            'Réinitialisation de mot de passe - Bayt Al-Ilm CATK',
-            'Cliquez sur ce lien pour réinitialiser votre mot de passe (valable 1 heure) : '
-            f'{settings.FRONTEND_URL}/reinitialiser-mot-de-passe?token={token}\n\n'
-            "Si vous n'êtes pas à l'origine de cette demande, ignorez cet email.",
-            [user.email],
-        )
+        emails.password_reset(user, token)
         return True
 
     def reset_password_confirm(self, token: str, new_password: str) -> bool:
@@ -115,6 +96,7 @@ class UserService:
         user.set_password(new_password)
         user.save(update_fields=['password'])
         safe_cache_delete(f'pwd_reset_{token}')
+        emails.password_changed(user)
         return True
 
     def get_tokens_for_user(self, user: User) -> dict:

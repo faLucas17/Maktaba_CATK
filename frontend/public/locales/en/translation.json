@@ -315,5 +315,11 @@
   },
   "brand": {
     "tagline": "Digital library"
+  },
+  "ksji": {
+    "also_by": "By the same author",
+    "name": "KSJI, Kébé Islamic Legal Services",
+    "desc": "The Professor's Islamic legal advisory firm.",
+    "cta": "Visit the KSJI website"
   }
 }
