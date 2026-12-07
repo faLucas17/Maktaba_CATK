@@ -1,10 +1,13 @@
 import { useTranslation } from 'react-i18next';
-import { ExternalLink } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import KsjiLogo from '../../assets/ksji-logo.png';
 import { KSJI_URL } from '../../config/links';
 import { cn } from '../../utils/helpers';
 
-/** Carte « Du même auteur » menant au cabinet KSJI du Professeur (s'ouvre dans un nouvel onglet). */
+/**
+ * Carte qui présente le cabinet KSJI du Professeur et donne envie de le découvrir
+ * (s'ouvre dans un nouvel onglet). Couleurs de Bayt Al-Ilm (vert principal).
+ */
 export const KsjiLink = ({ className, compact = false }: { className?: string; compact?: boolean }) => {
   const { t } = useTranslation();
   return (
@@ -13,20 +16,22 @@ export const KsjiLink = ({ className, compact = false }: { className?: string; c
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        'group flex items-center gap-3 rounded-2xl border border-[var(--border-light)] bg-[var(--surface)] p-3 transition-colors hover:border-gold',
+        'group flex items-start gap-3 rounded-2xl border border-[var(--border-light)] bg-[var(--surface)] p-3.5 transition-all hover:border-primary hover:shadow-md',
         className,
       )}
-      aria-label={`${t('ksji.cta')} : ${t('ksji.name')}`}
     >
-      <span className="shrink-0 rounded-xl bg-white p-1.5 shadow-sm">
-        <img src={KsjiLogo} alt="KSJI" width={56} height={45} loading="lazy" className={cn('object-contain', compact ? 'h-9 w-11' : 'h-11 w-14')} />
+      <span className="shrink-0 rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-black/5">
+        <img src={KsjiLogo} alt="KSJI" width={56} height={45} loading="lazy" className={cn('object-contain', compact ? 'h-10 w-12' : 'h-12 w-14')} />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-[11px] font-semibold uppercase tracking-wide text-gold">{t('ksji.also_by')}</span>
-        <span className="block font-semibold text-[var(--text-primary)] leading-snug">{t('ksji.name')}</span>
-        {!compact && <span className="block text-xs text-[var(--text-secondary)] mt-0.5">{t('ksji.desc')}</span>}
+        <span className="block text-xs font-semibold text-primary">{t('ksji.eyebrow')}</span>
+        <span className="block font-bold text-[var(--text-primary)] leading-snug mt-0.5">{t('ksji.name')}</span>
+        <span className={cn('block text-[var(--text-secondary)] mt-1 leading-relaxed', compact ? 'text-xs' : 'text-sm')}>{t('ksji.desc')}</span>
+        <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-primary">
+          {t('ksji.cta')}
+          <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" aria-hidden />
+        </span>
       </span>
-      <ExternalLink size={16} className="shrink-0 text-[var(--text-secondary)] group-hover:text-gold" aria-hidden />
     </a>
   );
 };
