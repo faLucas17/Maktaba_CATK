@@ -317,9 +317,9 @@
     "tagline": "Bibliothèque numérique"
   },
   "ksji": {
-    "also_by": "Du même auteur",
-    "name": "KSJI, Kébé Services Juridiques Islamiques",
-    "desc": "Le cabinet de conseil juridique islamique du Professeur.",
-    "cta": "Visiter le site KSJI"
+    "eyebrow": "Besoin d'un conseil juridique islamique ?",
+    "name": "Cabinet KSJI du Professeur",
+    "desc": "Successions, contrats conformes à la Charia, médiation familiale : prenez rendez-vous, en ligne ou au cabinet.",
+    "cta": "Découvrir le cabinet"
   }
 }
