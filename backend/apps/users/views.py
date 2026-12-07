@@ -100,6 +100,8 @@ class UserViewSet(viewsets.ModelViewSet):
         serializer.is_valid(raise_exception=True)
         request.user.set_password(serializer.validated_data['new_password'])
         request.user.save(update_fields=['password'])
+        from apps.core import emails
+        emails.password_changed(request.user)
         return Response({'detail': 'Mot de passe modifié avec succès.'})
 
     @action(detail=False, methods=['get', 'patch'], permission_classes=[IsAuthenticated])

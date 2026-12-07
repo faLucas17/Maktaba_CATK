@@ -315,5 +315,11 @@
   },
   "brand": {
     "tagline": "Bibliothèque numérique"
+  },
+  "ksji": {
+    "also_by": "Du même auteur",
+    "name": "KSJI, Kébé Services Juridiques Islamiques",
+    "desc": "Le cabinet de conseil juridique islamique du Professeur.",
+    "cta": "Visiter le site KSJI"
   }
 }
