@@ -317,9 +317,9 @@
     "tagline": "Digital library"
   },
   "ksji": {
-    "also_by": "By the same author",
-    "name": "KSJI, Kébé Islamic Legal Services",
-    "desc": "The Professor's Islamic legal advisory firm.",
-    "cta": "Visit the KSJI website"
+    "eyebrow": "Need Islamic legal advice?",
+    "name": "The Professor's KSJI firm",
+    "desc": "Inheritance, Sharia-compliant contracts, family mediation: book an appointment online or at the office.",
+    "cta": "Discover the firm"
   }
 }
